@@ -78,4 +78,9 @@ Host ursinia
 	HostName 192.168.4.51
 	User james
 	IdentityFile ~/.ssh/id_ursinia
+Host svrbc-rpi5-8G
+	ServerAliveCountMax=30
+	ServerAliveInterval=5
+	HostName 192.168.4.108
+	User svrbc
 

@@ -1,8 +1,3 @@
-# Stolen from ~/.grok/config.toml on the personal host, then wired the same
-# way claude/settings.json is: status line, and Claude compat narrowed so this
-# module's rules and hooks are not applied twice on a machine that also runs
-# claude/setup. Skills and MCP stay on.
-
 [cli]
 installer = "internal"
 
@@ -33,7 +28,6 @@ agents = false
 rules = false
 hooks = false
 
-# Catalog default is 256k. 500k is the other window these models offer.
 [model."grok-4.7"]
 context_window = 500000
 
