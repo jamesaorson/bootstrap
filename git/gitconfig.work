@@ -1,7 +1,7 @@
 [user]
 	name = James Orson
 	email = jorson@purestorage.com
-	signingkey = B401C6B5
+	signingkey = FB591ED57C6A3B6043E019CA0EBFA71EB401C6B5
 [commit]
 	gpgsign = true
 [alias]

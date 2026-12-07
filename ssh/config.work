@@ -29,10 +29,34 @@ Host github-jamesaorson
 	ServerAliveInterval=5
 	User git
 	IdentityFile ~/.ssh/id_github_jamesaorson
-host jorson
+Host jorson
 	ServerAliveCountMax=30
 	ServerAliveInterval=5
 	HostName dev-jorson0
+	User jorson
+	ControlMaster auto
+	ControlPath ~/.ssh/control-%C
+	ControlPersist 1m
+	ForwardAgent yes
+	LocalForward 127.0.0.1:8000 127.0.0.1:8000
+	LocalForward 127.0.0.1:8250 127.0.0.1:8250
+	ExitOnForwardFailure yes
+	IdentityFile ~/.ssh/id_ed25519_vault
+Host dev-hyperscale-build
+	ServerAliveCountMax=30
+	ServerAliveInterval=5
+	User jorson
+	ControlMaster auto
+	ControlPath ~/.ssh/control-%C
+	ControlPersist 1m
+	ForwardAgent yes
+	LocalForward 127.0.0.1:8000 127.0.0.1:8000
+	LocalForward 127.0.0.1:8250 127.0.0.1:8250
+	ExitOnForwardFailure yes
+	IdentityFile ~/.ssh/id_ed25519_vault
+Host dev-hyperscale-build-bot
+	ServerAliveCountMax=30
+	ServerAliveInterval=5
 	User jorson
 	ControlMaster auto
 	ControlPath ~/.ssh/control-%C

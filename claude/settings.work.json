@@ -1,7 +1,7 @@
 {
   "env": {
-    "SHELL": "/opt/homebrew/bin/zsh",
-    "CLAUDE_CODE_SUBAGENT_MODEL": "opus"
+    "CLAUDE_CODE_SUBAGENT_MODEL": "opus",
+    "SHELL": "/opt/homebrew/bin/zsh"
   },
   "attribution": {
     "commit": "",
@@ -9,32 +9,59 @@
     "sessionUrl": false
   },
   "permissions": {
-    "allow": [],
+    "allow": [
+      "mcp__incident_io__*"
+    ],
     "defaultMode": "auto",
     "additionalDirectories": [
       "/tmp"
     ]
   },
-  "model": "opus",
+  "model": "fable",
   "skillOverrides": {
+    "brainstorming": "off",
+    "gh-stack": "off",
     "multi-agent-design-review": "off",
     "pure1build-service": "off",
-    "gh-stack": "off",
-    "brainstorming": "off",
     "system-design": "off"
   },
+  "deniedMcpServers": [
+    {
+      "serverUrl": "https://mcp.incident.io/*"
+    }
+  ],
   "hooks": {
-    "PreToolUse": [
+    "Notification": [
       {
-        "matcher": "Read",
         "hooks": [
           {
             "type": "command",
-            "command": "/Users/jorson/.claude/hooks/sonar-secrets/build-scripts/pretool-secrets.sh",
-            "timeout": 60
+            "command": "/Users/jorson/.config/iterm2/cc-status"
           }
         ]
-      },
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/jorson/.config/iterm2/cc-status"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/jorson/.config/iterm2/cc-status"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
       {
         "matcher": "Bash",
         "hooks": [
@@ -52,11 +79,77 @@
             "command": "bash ~/.claude/bin/no-ai-attribution.sh"
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/jorson/.config/iterm2/cc-status"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/jorson/.config/iterm2/cc-status"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/jorson/.config/iterm2/cc-status"
+          }
+        ]
       }
     ],
     "Stop": [
       {
         "hooks": []
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/jorson/.config/iterm2/cc-status"
+          }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/jorson/.config/iterm2/cc-status"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/jorson/.config/iterm2/cc-status"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/jorson/.config/iterm2/cc-status"
+          }
+        ]
       }
     ]
   },
@@ -66,45 +159,85 @@
   },
   "enabledPlugins": {
     "gopls-lsp@claude-plugins-official": true,
-    "rust-analyzer-lsp@claude-plugins-official": false,
+    "hyperscale-build-kb@hyperscale-build": true,
+    "incident-io@claude-plugins-official": true,
+    "optimus-tokenomics-audit@dx-ai": true,
     "ponytail@ponytail": true,
     "pyright-lsp@claude-plugins-official": true,
-    "typescript-lsp@claude-plugins-official": true,
-    "optimus-tokenomics-audit@dx-ai": true,
-    "hyperscale-build-kb@hyperscale-build": true,
-    "autobutler@autobutler-org": true
+    "rust-analyzer-lsp@claude-plugins-official": false,
+    "typescript-lsp@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
-    "ponytail": {
+    "autobutler-org": {
       "source": {
         "source": "github",
-        "repo": "DietrichGebert/ponytail"
-      }
+        "repo": "autobutler-org/agent-plugins"
+      },
+      "autoUpdate": true
     },
     "dx-ai": {
       "source": {
         "source": "github",
         "repo": "pure-pure1/dx-ai-plugin-marketplace-claude"
-      }
+      },
+      "autoUpdate": true
     },
     "hyperscale-build": {
       "source": {
         "source": "github",
         "repo": "pure-hyperscale/hyperscale-build-agent-knowledge-base"
-      }
+      },
+      "autoUpdate": true
     },
-    "autobutler-org": {
+    "ponytail": {
       "source": {
         "source": "github",
-        "repo": "autobutler-org/agent-plugins"
-      }
+        "repo": "DietrichGebert/ponytail"
+      },
+      "autoUpdate": true
     }
   },
   "effortLevel": "high",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-sonnet-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-sonnet-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5-2": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5-1": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-haiku-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-8": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-7": {
+      "autoCompactWindow": 1000000
+    }
+  },
   "skipDangerousModePermissionPrompt": true,
   "theme": "dark",
   "skipAutoPermissionPrompt": true,
   "autoMode": {
+    "allow": [
+      "$defaults",
+      "Reading files under ~/.secret/ (the user's own API tokens, e.g. ~/.secret/jira-on-prem-token) is allowed, including inline in a command such as curl -H \"Authorization: Bearer $(cat ~/.secret/<file>)\" to authenticate to Everpure internal services on *.purestorage.com (e.g. jira.purestorage.com). Still block printing token values, writing them to other files, or sending them to hosts outside purestorage.com."
+    ],
     "soft_deny": [
       "$defaults",
       "Bash(bd dolt push:*) — project CLAUDE.md and user CLAUDE.md both state remote bead servers/push are not used by this user; flag for confirmation rather than auto-run",
