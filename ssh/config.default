@@ -9,6 +9,12 @@ Host github.com
 	ServerAliveInterval=5
 	User git
 	IdentityFile ~/.ssh/id_github_jamesaorson
+Host github-jamz-rws
+	HostName github.com
+	ServerAliveCountMax=30
+	ServerAliveInterval=5
+	User git
+	IdentityFile ~/.ssh/id_github_jamz-rws
 Host github.gatech.edu
 	ServerAliveCountMax=30
 	ServerAliveInterval=5
@@ -78,9 +84,15 @@ Host ursinia
 	HostName 192.168.4.51
 	User james
 	IdentityFile ~/.ssh/id_ursinia
+	# Gitlab runners
 Host svrbc-rpi5-8G
 	ServerAliveCountMax=30
 	ServerAliveInterval=5
 	HostName 192.168.4.108
+	User svrbc
+Host svrbc-rpi4-2G
+	ServerAliveCountMax=30
+	ServerAliveInterval=5
+	HostName 192.168.4.109
 	User svrbc
 

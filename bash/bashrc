@@ -74,3 +74,7 @@ eval "$(ssh-agent -s)" >> /dev/null
 
 # Show shell command's first token as red if the command does not exist in PATH, while I type
 . "$HOME/.cargo/env"
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/jamesaorson/.local/bin:$PATH"
