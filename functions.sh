@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 
+BOOTSTRAP_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
 bootstrap_clone() {
     set -eu
     local BRANCH=${BRANCH:-master}
@@ -144,4 +146,13 @@ info_common() {
 # Work hosts have "jorson" in the hostname (e.g. dev-jorson0, work Mac).
 is_work_host() {
     [[ $(hostname) == *jorson* ]]
+}
+
+# Print the absolute path to the global AGENTS file for this host.
+bootstrap_agents_md() {
+    if is_work_host; then
+        printf '%s/AGENTS.work.md\n' "${BOOTSTRAP_ROOT}"
+    else
+        printf '%s/AGENTS.default.md\n' "${BOOTSTRAP_ROOT}"
+    fi
 }

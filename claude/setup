@@ -9,15 +9,13 @@ cd "$(dirname "${BASH_SOURCE[0]}")"
 DIR=${HOME}/.claude
 mkdir -p ${DIR}/bin
 
-CLAUDE_MD=CLAUDE.default.md
 SETTINGS=settings.default.json
 if is_work_host; then
-    CLAUDE_MD=CLAUDE.work.md
     SETTINGS=settings.work.json
 fi
 
 # Host-specific (personal vs work).
-ln -sf $(pwd)/${CLAUDE_MD} ${DIR}/CLAUDE.md
+ln -sf "$(bootstrap_agents_md)" "${DIR}/CLAUDE.md"
 ln -sf $(pwd)/${SETTINGS} ${DIR}/settings.json
 
 # Shared across hosts.

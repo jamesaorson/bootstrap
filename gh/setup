@@ -26,3 +26,8 @@ esac
 
 bootstrap_install gh
 gh version
+
+DIR=${HOME}/.config/gh
+mkdir -p "${DIR}"
+# Only symlink config.yml; hosts.yml holds auth state and stays machine-local.
+ln -sf "$(pwd)/config.yml" "${DIR}/config.yml"

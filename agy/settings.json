@@ -1,0 +1,16 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/settings.json",
+  "agentMode": "auto",
+  "colorScheme": "dark",
+  "effort": "high",
+  "model": "gemini-4-hydrogen-high",
+  "permissions": {
+    "allow": [
+      "write_file(/tmp/*)"
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "bash ~/.gemini/antigravity-cli/statusline-command.sh"
+  }
+}

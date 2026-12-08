@@ -18,6 +18,7 @@ fi
 # Symlink the settings file into the pi agent config dir.
 # auth.json, sessions/, npm/, models-store.json, etc. live in ${DIR}
 # and are intentionally left alone (auth/machine state, not config).
+ln -sf "$(bootstrap_agents_md)" "${DIR}/AGENTS.md"
 ln -sf $(pwd)/${SETTINGS} ${DIR}/settings.json
 
 # Custom themes. Symlink each theme file individually so we never clobber
