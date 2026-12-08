@@ -221,11 +221,7 @@ export PATH="$HOME/.grok/bin:$PATH"
 fpath=(~/.grok/completions/zsh $fpath)
 autoload -Uz compinit && compinit -C
 # <<< grok installer <<<
-<<<<<<< Updated upstream
-
 
 # Added by Antigravity CLI installer
 export PATH="/Users/jamesaorson/.local/bin:$PATH"
-=======
 export PATH=/opt/homebrew/opt/util-linux/bin:$PATH
->>>>>>> Stashed changes
