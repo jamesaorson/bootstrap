@@ -180,9 +180,6 @@ if [ -d "${HOME}/.secret" ]; then
 fi
 
 
-# Added by sonarqube-cli installer
-export PATH="$HOME/.local/share/sonarqube-cli/bin:$PATH"
-
 # bun completions
 [ -s "/Users/jorson/.bun/_bun" ] && source "/Users/jorson/.bun/_bun"
 

@@ -17,7 +17,7 @@
       "/tmp"
     ]
   },
-  "model": "opus",
+  "model": "fable",
   "skillOverrides": {
     "brainstorming": "off",
     "gh-stack": "off",
