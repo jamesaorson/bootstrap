@@ -1,16 +1,27 @@
 {
   "$schema": "https://antigravity.google/schemas/v1/settings.json",
-  "agentMode": "auto",
+  "agentMode": "accept-edits",
+  "allowNonWorkspaceAccess": true,
+  "artifactReviewPolicy": "always-proceed",
   "colorScheme": "dark",
   "effort": "high",
+  "enableTerminalSandbox": false,
   "model": "gemini-4-hydrogen-high",
   "permissions": {
     "allow": [
-      "write_file(/tmp/*)"
+      "command(*)",
+      "command(git)",
+      "command(regex:git( .*)?)",
+      "read_file(*)",
+      "write_file(*)",
+      "read_url(*)",
+      "execute_url(*)",
+      "mcp(*)"
     ]
   },
   "statusLine": {
     "type": "command",
     "command": "bash ~/.gemini/antigravity-cli/statusline-command.sh"
-  }
+  },
+  "toolPermission": "always-proceed"
 }
