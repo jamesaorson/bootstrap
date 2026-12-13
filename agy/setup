@@ -39,6 +39,13 @@ if ! command -v agy >/dev/null 2>&1; then
 fi
 agy --version
 
+DEFAULT_PLUGINS=(
+    "https://github.com/jamesaorson/av-ai"
+)
+for plugin in "${DEFAULT_PLUGINS[@]}"; do
+    agy plugin install "${plugin}"
+done
+
 if command -v rtk >/dev/null 2>&1; then
     rtk --version
 else

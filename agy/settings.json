@@ -12,6 +12,8 @@
       "command(*)",
       "command(git)",
       "command(regex:git( .*)?)",
+      "command(gh)",
+      "command(regex:gh( .*)?)",
       "read_file(*)",
       "write_file(*)",
       "read_url(*)",

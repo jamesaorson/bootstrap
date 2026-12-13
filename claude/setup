@@ -15,8 +15,9 @@ if is_work_host; then
 fi
 
 # Host-specific (personal vs work).
+SETTINGS_PATH="$(pwd)/${SETTINGS}"
 ln -sf "$(bootstrap_agents_md)" "${DIR}/CLAUDE.md"
-ln -sf $(pwd)/${SETTINGS} ${DIR}/settings.json
+ln -sf "${SETTINGS_PATH}" "${DIR}/settings.json"
 
 # Shared across hosts.
 ln -sf $(pwd)/RTK.md ${DIR}/RTK.md
@@ -24,6 +25,7 @@ ln -sf $(pwd)/tropes.md ${DIR}/tropes.md
 ln -sf $(pwd)/statusline-command.sh ${DIR}/statusline-command.sh
 ln -sf $(pwd)/cost-refresh.sh ${DIR}/bin/cost-refresh.sh
 ln -sf $(pwd)/no-ai-attribution.sh ${DIR}/bin/no-ai-attribution.sh
+ln -sfn "$(pwd)/marketplace" "${DIR}/bootstrap-marketplace"
 
 # ccusage powers the month-to-date cost in the statusline.
 export NVM_DIR="$([ -z "${XDG_CONFIG_HOME-}" ] && printf %s "${HOME}/.nvm" || printf %s "${XDG_CONFIG_HOME}/nvm")"
@@ -32,6 +34,59 @@ if command -v npm >/dev/null 2>&1; then
     npm install -g ccusage
 else
     echo "npm not found. Run ../npm/setup first, then re-run to install ccusage."
+fi
+
+DEFAULT_PLUGINS=(
+    "av-ai@bootstrap"
+)
+
+export PATH="${HOME}/.local/bin:${PATH}"
+if command -v claude >/dev/null 2>&1; then
+    # Run claude plugin commands against a temporary copy of settings.json so
+    # CLI writes (like host-specific marketplace paths) never mutate the tracked
+    # settings file through the symlink.
+    restore_settings_symlink() {
+        ln -sf "${SETTINGS_PATH}" "${DIR}/settings.json.link"
+        mv -f "${DIR}/settings.json.link" "${DIR}/settings.json"
+    }
+    cp "${SETTINGS_PATH}" "${DIR}/settings.json.tmp"
+    mv -f "${DIR}/settings.json.tmp" "${DIR}/settings.json"
+    trap restore_settings_symlink EXIT
+
+    KNOWN_MARKETPLACES="${DIR}/plugins/known_marketplaces.json"
+    if [[ -f "${KNOWN_MARKETPLACES}" ]] && grep -q '"bootstrap"' "${KNOWN_MARKETPLACES}"; then
+        claude plugin marketplace update bootstrap
+    else
+        claude plugin marketplace add "${DIR}/bootstrap-marketplace"
+    fi
+
+    if command -v jq >/dev/null 2>&1; then
+        while IFS=$'\t' read -r mkt_name mkt_repo; do
+            [[ -z "${mkt_name}" || -z "${mkt_repo}" ]] && continue
+            if [[ ! -f "${KNOWN_MARKETPLACES}" ]] || ! jq -e --arg n "${mkt_name}" 'has($n)' "${KNOWN_MARKETPLACES}" >/dev/null 2>&1; then
+                claude plugin marketplace add "${mkt_repo}" || echo "Warning: failed to add marketplace ${mkt_name} (${mkt_repo})" >&2
+            fi
+        done < <(jq -r '.extraKnownMarketplaces // {} | to_entries[] | select(.value.source.source == "github") | [.key, .value.source.repo] | @tsv' "${SETTINGS_PATH}")
+    fi
+
+    for plugin in "${DEFAULT_PLUGINS[@]}"; do
+        claude plugin install "${plugin}"
+    done
+
+    if command -v jq >/dev/null 2>&1; then
+        while IFS= read -r plugin; do
+            [[ -z "${plugin}" ]] && continue
+            case " ${DEFAULT_PLUGINS[*]} " in
+                *" ${plugin} "*) continue ;;
+            esac
+            claude plugin install "${plugin}" || echo "Warning: failed to install plugin ${plugin}" >&2
+        done < <(jq -r '.enabledPlugins // {} | to_entries[] | select(.value == true) | .key' "${SETTINGS_PATH}")
+    fi
+
+    restore_settings_symlink
+    trap - EXIT
+else
+    echo "claude not found. Install it, then re-run this setup to install default plugins."
 fi
 
 if command -v rtk >/dev/null 2>&1; then

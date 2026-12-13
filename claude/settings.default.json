@@ -8,6 +8,9 @@
     "sessionUrl": false
   },
   "permissions": {
+    "allow": [
+      "Bash(gh:*)"
+    ],
     "defaultMode": "auto",
     "additionalDirectories": [
       "/tmp"
@@ -42,6 +45,7 @@
     "command": "bash ~/.claude/statusline-command.sh"
   },
   "enabledPlugins": {
+    "av-ai@bootstrap": true,
     "gopls-lsp@claude-plugins-official": true,
     "ponytail@ponytail": true
   },

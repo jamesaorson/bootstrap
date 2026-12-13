@@ -10,6 +10,7 @@
   },
   "permissions": {
     "allow": [
+      "Bash(gh:*)",
       "mcp__incident_io__*"
     ],
     "defaultMode": "auto",
@@ -158,6 +159,7 @@
     "command": "bash ~/.claude/statusline-command.sh"
   },
   "enabledPlugins": {
+    "av-ai@bootstrap": true,
     "gopls-lsp@claude-plugins-official": true,
     "hyperscale-build-kb@hyperscale-build": true,
     "incident-io@claude-plugins-official": true,
