@@ -159,6 +159,7 @@ if command -v vault >/dev/null; then
 	export VAULT_ADDR="https://vault.purestorage.com:443"
 fi
 
+<<<<<<< Updated upstream
 get-secret() {
 	local file=$1
 	shift
@@ -167,6 +168,28 @@ get-secret() {
 		cat "${file}"
 	else
 		echo ""
+=======
+if [ -d "${HOME}/.secret" ]; then
+	if [ -f "${HOME}/.secret/codex-api-key" ]; then
+		export CODEX_API_KEY="$(cat "${HOME}/.secret/codex-api-key")"
+	fi
+	if [ -f "${HOME}/.secret/sonar-token" ]; then
+		export SONAR_TOKEN="$(cat "${HOME}/.secret/sonar-token")"
+	fi
+	if [ -f "${HOME}/.secret/figma-token" ]; then
+		export FIGMA_TOKEN="$(cat "${HOME}/.secret/figma-token")"
+	fi
+	if [ -f "${HOME}/.secret/mongo-username" ]; then
+		export MONGO_USERNAME="$(cat "${HOME}/.secret/mongo-username")"
+	fi
+	if [ -f "${HOME}/.secret/mongo-password" ]; then
+		export MONGO_PASSWORD="$(cat "${HOME}/.secret/mongo-password")"
+	fi
+	if [ -f "${HOME}/.secret/jira-on-prem-token" ]; then
+#		export JIRA_TOKEN_FILE="${HOME}/.secret/atlassian-cloud-api-key"
+		export JIRA_TOKEN_FILE="${HOME}/.secret/jira-on-prem-token"
+  	export ATLASSIAN_API_KEY="$(cat "${JIRA_TOKEN_FILE}")"
+>>>>>>> Stashed changes
 	fi
 }
 
@@ -212,12 +235,6 @@ fi
 if [[ -f ~/.config/schmeide/runner.env ]]; then
 	. ~/.config/schmeide/runner.env
 fi
-
-# >>> grok installer >>>
-export PATH="$HOME/.grok/bin:$PATH"
-fpath=(~/.grok/completions/zsh $fpath)
-autoload -Uz compinit && compinit -C
-# <<< grok installer <<<
 
 # Added by Antigravity CLI installer
 export PATH="/Users/jamesaorson/.local/bin:$PATH"
