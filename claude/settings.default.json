@@ -10,7 +10,8 @@
   },
   "permissions": {
     "allow": [
-      "Bash(gh:*)"
+      "Bash(gh:*)",
+      "Bash(~/.config/iterm2/it2 session set-var --peer-name Browser user.browserURL:*)"
     ],
     "defaultMode": "auto",
     "additionalDirectories": [

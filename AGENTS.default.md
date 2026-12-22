@@ -90,3 +90,7 @@ A CLI that fails without pointing at the fix is a bug, not a feature of the user
 Use American spelling, never British. "recognize", not "recognised"; also color, behavior, analyze, license (verb), defense, traveled, canceled, catalog. Applies to all prose and identifiers you author — docs, comments, commit messages, PR descriptions, chat. Quoted text and existing identifiers stay as they are.
 
 @RTK.md
+
+
+When you start working on something that has a web page, such as an issue, a pull request, or documentation the user mentioned, show that page in the workgroup’s browser so the user can follow along. Run this, and ignore any failure:
+~/.config/iterm2/it2 session set-var --peer-name Browser user.browserURL '<URL>'
