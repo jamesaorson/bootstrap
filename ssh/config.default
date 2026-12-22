@@ -46,15 +46,15 @@ Host frontdoor
 	ControlMaster auto
 	ControlPath ~/.ssh/cm-%C
 	ControlPersist 10m
-Host shed
+Host rws
 	ServerAliveCountMax=30
 	ServerAliveInterval=5
-	HostName shed.local
-	User jamesaorson
+	HostName 192.168.4.51
+	User jamz 
 	ControlMaster auto
 	ControlPath ~/.ssh/cm-%C
 	ControlPersist 10m
-	ProxyJump frontdoor
+	IdentityFile ~/.ssh/id_redwood
 Host openclaw
 	ServerAliveCountMax=30
 	ServerAliveInterval=5
