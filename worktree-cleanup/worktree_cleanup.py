@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-"""Delete idle Rust build output in agent worktrees and report merged worktrees.
+"""Delete idle Rust build output in git worktrees and report merged worktrees.
 
 Only cargo profile folders (target/debug, target/<triple>/release, ...) are ever
 deleted. Worktrees themselves are only reported.
@@ -12,19 +12,16 @@ import shutil
 import subprocess
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
 
 HOME = Path.home()
 CARGO_TAG = "Signature: 8a477f597d28d172789f06886806bc55\n# This file is a cache directory tag created by cargo."
-WORKTREE_GLOBS = (
-    ".t3/worktrees/*/*",
-    ".grok/worktrees/*/*",
-    ".claude/worktrees/*",
-    "github.com/*/*/.claude/worktrees/*",
-    "gitlab.com/*/*/.claude/worktrees/*",
-    "github.com/*/*/.saddle/worktrees/*",
-)
+# Repositories are asked for their worktrees, so those are found wherever they are.
+REPO_GLOBS = ("github.com/*/*/.git", "gitlab.com/*/*/.git", "git.sr.ht/*/*/.git")
+# Agents also keep full clones here, which no repository knows about.
+AGENT_GLOBS = (".t3/worktrees/*/*/.git", ".grok/worktrees/*/*/.git", ".claude/worktrees/*/.git")
 SKIP_DIRS = {".git", "node_modules"}
 LABEL = "com.jamesaorson.worktree-cleanup"
 
@@ -33,9 +30,17 @@ def run(*command):
     return subprocess.run(command, capture_output=True, text=True, timeout=120)
 
 
-def worktrees():
-    found = {path.resolve() for glob in WORKTREE_GLOBS for path in HOME.glob(glob)}
-    return sorted(path for path in found if (path / ".git").exists())
+def linked_worktrees(repo):
+    lines = run("git", "-C", str(repo), "worktree", "list", "--porcelain").stdout.splitlines()
+    paths = [Path(line[len("worktree "):]) for line in lines if line.startswith("worktree ")]
+    return paths[1:]  # git always lists the main checkout first
+
+
+def worktrees(home=HOME):
+    repos = [git.parent for glob in REPO_GLOBS for git in home.glob(glob) if git.is_dir()]
+    found = {git.parent for glob in AGENT_GLOBS for git in home.glob(glob)}
+    found.update(path for repo in repos for path in linked_worktrees(repo))
+    return sorted({path.resolve() for path in found if (path / ".git").exists()})
 
 
 def open_paths():
@@ -139,7 +144,9 @@ def command_run(args):
     removed = [item for tree in found for item in clean_worktree(tree, args.idle_hours, paths, args.dry_run)]
     for folder, size in removed:
         print(f"  {'would delete' if args.dry_run else 'deleted'} {size / 1e9:.1f} GB  {folder}")
-    states = {tree: merged_state(tree) for tree in found if not in_use(tree, paths)}
+    idle = [tree for tree in found if not in_use(tree, paths)]
+    with ThreadPoolExecutor(8) as pool:
+        states = dict(zip(idle, pool.map(merged_state, idle)))
     ready = [tree for tree, state in states.items() if state == "merged"]
     unknown = [tree for tree, state in states.items() if state == "unknown"]
     for tree in ready:

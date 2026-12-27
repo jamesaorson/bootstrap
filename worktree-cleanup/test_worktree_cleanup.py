@@ -1,4 +1,5 @@
 import os
+import shutil
 import subprocess
 import tempfile
 import time
@@ -98,6 +99,28 @@ class MergedTest(unittest.TestCase):
         done = subprocess.run(["/usr/bin/python3", wc.__file__], capture_output=True, text=True)
         self.assertEqual(done.returncode, 2)
         self.assertIn("usage:", done.stderr + done.stdout)
+
+
+class DiscoveryTest(unittest.TestCase):
+    def test_finds_linked_worktrees_anywhere_but_not_main_checkouts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp).resolve()
+            repo = home / "github.com" / "o" / "r"
+            repo.mkdir(parents=True)
+
+            def git(*command):
+                identity = ("-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "core.hooksPath=/dev/null")
+                subprocess.run(["git", "-C", str(repo), *identity, *command], check=True, capture_output=True)
+
+            git("init", "-q")
+            git("commit", "-q", "--allow-empty", "--no-gpg-sign", "-m", "x")
+            beside, inside, gone = repo.parent / "r-1", repo / ".claude/worktrees/a", repo.parent / "r-gone"
+            for path in (beside, inside, gone):
+                git("worktree", "add", "-q", "--detach", str(path))
+            shutil.rmtree(gone)
+            clone = home / ".grok/worktrees/r/clone"
+            (clone / ".git").mkdir(parents=True)
+            self.assertEqual(wc.worktrees(home), sorted([beside, inside, clone]))
 
 
 if __name__ == "__main__":
