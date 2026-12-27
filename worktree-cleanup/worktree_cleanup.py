@@ -184,7 +184,7 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     clean = commands.add_parser("run", help="delete idle build output and report merged worktrees")
     clean.add_argument("--dry-run", action="store_true", help="show what would be deleted")
-    clean.add_argument("--idle-hours", type=float, default=48, help="leave newer output alone (default: 48)")
+    clean.add_argument("--idle-hours", type=float, default=12, help="leave newer output alone (default: 12)")
     clean.set_defaults(handler=command_run)
     commands.add_parser("doctor", help="check that everything it needs works").set_defaults(handler=command_doctor)
     args = parser.parse_args()
