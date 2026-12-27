@@ -29,7 +29,7 @@ Omarchy is detected from `/etc/os-release` (`ID=omarchy`). With no arguments, Om
 
 ## Worktree cleanup (macOS)
 
-`worktree-cleanup` runs daily at 4:30 through launchd. It deletes Rust build output that has been idle for 12 hours in git worktrees, and reports merged worktrees without deleting them. macOS installs it by default; to install only this module:
+`worktree-cleanup` runs every 4 hours through launchd. It deletes Rust build output that has been idle for 12 hours in git worktrees, and reports merged worktrees without deleting them. It sends at most one notification a day. macOS installs it by default; to install only this module:
 
 ```shell
 ./bootstrap worktree-cleanup

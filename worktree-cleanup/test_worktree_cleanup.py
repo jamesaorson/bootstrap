@@ -101,6 +101,17 @@ class MergedTest(unittest.TestCase):
         self.assertIn("usage:", done.stderr + done.stdout)
 
 
+class NotifyTest(unittest.TestCase):
+    def test_first_call_each_day_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            stamp = Path(tmp) / "new" / "stamp"
+            self.assertTrue(wc.first_today(stamp))
+            self.assertFalse(wc.first_today(stamp))
+            yesterday = time.time() - 24 * HOUR
+            os.utime(stamp, (yesterday, yesterday))
+            self.assertTrue(wc.first_today(stamp))
+
+
 class DiscoveryTest(unittest.TestCase):
     def test_finds_linked_worktrees_anywhere_but_not_main_checkouts(self):
         with tempfile.TemporaryDirectory() as tmp:

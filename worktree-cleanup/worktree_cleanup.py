@@ -24,6 +24,7 @@ REPO_GLOBS = ("github.com/*/*/.git", "gitlab.com/*/*/.git", "git.sr.ht/*/*/.git"
 AGENT_GLOBS = (".t3/worktrees/*/*/.git", ".grok/worktrees/*/*/.git", ".claude/worktrees/*/.git")
 SKIP_DIRS = {".git", "node_modules"}
 LABEL = "com.jamesaorson.worktree-cleanup"
+NOTIFIED = HOME / "Library/Caches" / LABEL / "notified"
 
 
 def run(*command):
@@ -133,6 +134,16 @@ def merged_state(worktree):
     return "merged" if is_merged(json.loads(reply.stdout), sha) else "no"
 
 
+def first_today(stamp):
+    """Return True once per calendar day, remembering it in the stamp's modification time."""
+    today = datetime.now().date()
+    if stamp.exists() and datetime.fromtimestamp(stamp.stat().st_mtime).date() == today:
+        return False
+    stamp.parent.mkdir(parents=True, exist_ok=True)
+    stamp.touch()
+    return True
+
+
 def notify(message):
     script = f'display notification {json.dumps(message)} with title "Worktree cleanup"'
     run("/usr/bin/osascript", "-e", script)
@@ -156,7 +167,7 @@ def command_run(args):
     total = sum(size for _, size in removed) / 1e9
     summary = f"{total:.1f} GB of idle Rust output, {len(ready)} merged worktrees ready to remove"
     print(f"  {len(found)} worktrees: {summary}, {len(unknown)} not checked")
-    if not args.dry_run and (removed or ready):
+    if not args.dry_run and (removed or ready) and first_today(NOTIFIED):
         notify(summary)
     return 0
 
@@ -165,7 +176,7 @@ def command_doctor(_):
     checks = (
         ("git works", ("git", "--version"), "install it: xcode-select --install"),
         ("GitHub answers", ("gh", "api", "rate_limit"), "run: gh auth login"),
-        ("daily job is loaded", ("launchctl", "print", f"gui/{os.getuid()}/{LABEL}"),
+        ("scheduled job is loaded", ("launchctl", "print", f"gui/{os.getuid()}/{LABEL}"),
          f"run: {Path(__file__).resolve().parent}/setup"),
     )
     failed = 0
