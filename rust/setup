@@ -4,6 +4,8 @@ set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")"
 
+. ../functions.sh
+
 if ! command -v curl >> /dev/null; then
     # NOTE: Directly call, bypassing setup to avoid accidental recursion
     # NOTE: curl is bundled with MacOS, so this only affects linux installs, so we want to avoid the recursion
@@ -12,3 +14,18 @@ fi
 
 curl -fSsL https://sh.rustup.rs -sSf | sh -s -- -y
 
+# sccache reuses compiled dependencies across checkouts.
+case "$(bootstrap_platform)" in
+    omarchy|darwin)
+        bootstrap_install sccache
+        CARGO_CONFIG="${HOME}/.cargo/config.toml"
+        if [[ ! -e "${CARGO_CONFIG}" ]]; then
+            mkdir -p "${HOME}/.cargo"
+            # Full path, because apps started outside a shell may not have it on PATH.
+            printf '[build]\nrustc-wrapper = "%s"\n' "$(command -v sccache)" > "${CARGO_CONFIG}"
+        elif ! grep -q 'rustc-wrapper' "${CARGO_CONFIG}"; then
+            echo "To use sccache, add this under [build] in ${CARGO_CONFIG}:"
+            echo "rustc-wrapper = \"$(command -v sccache)\""
+        fi
+        ;;
+esac
