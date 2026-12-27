@@ -27,6 +27,18 @@ You can also pick and choose modules by listing the directories to install and t
 
 Omarchy is detected from `/etc/os-release` (`ID=omarchy`). With no arguments, Omarchy installs the same modules as macOS, with the `omarchy` helpers in place of `brew`. Debian and Ubuntu keep the shorter apt module list.
 
+## Worktree cleanup (macOS)
+
+`worktree-cleanup` runs daily at 4:30 through launchd. It deletes Rust build output that has been idle for 48 hours in agent worktrees, and reports merged worktrees without deleting them. macOS installs it by default; to install only this module:
+
+```shell
+./bootstrap worktree-cleanup
+worktree-cleanup run --dry-run # Shows what it would delete
+worktree-cleanup doctor        # Checks the setup
+```
+
+The log is `~/Library/Logs/worktree-cleanup.log`.
+
 ## Docker Container
 
 You can build and run this locally at a whim
