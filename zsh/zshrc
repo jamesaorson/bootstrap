@@ -79,7 +79,8 @@ if command -v starship >> /dev/null; then
     eval "$(starship init zsh)"
 fi
 
-eval "$(ssh-agent -s)" >> /dev/null
+# Prezto's ssh module (zpreztorc) shares one ssh-agent between shells. Do not start one here:
+# coding agents source this file for every session, and an agent outlives its shell.
 
 # NVM
 
