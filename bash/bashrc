@@ -28,14 +28,14 @@ export LSP_USE_PLISTS=true
 PLATFORM="$(uname -s)"
 case ${PLATFORM} in
     Linux*)
-        if command -v batcat; then
+        if command -v batcat >> /dev/null; then
             alias bat="batcat"
         fi
-        if command -v nvim; then
+        if command -v nvim >> /dev/null; then
             _EDITOR=$(which nvim)
-        elif command -v emacs; then
+        elif command -v emacs >> /dev/null; then
             _EDITOR=$(which emacs)
-        else command -v vim; then
+        elif command -v vim >> /dev/null; then
             _EDITOR=$(which vim)
         else
             _EDITOR=$(which nano)
@@ -57,8 +57,8 @@ alias dwt="dotnet watch test"
 alias sbcl="rlwrap -c sbcl --disable-debugger"
 
 # Kubectl autocompletion
-if command -v kubectl; then
-    . <(kubectl completion zsh)
+if command -v kubectl >> /dev/null; then
+    . <(kubectl completion bash)
 fi
 
 # NVM
@@ -70,7 +70,15 @@ fi
 # Starship
 eval "$(starship init bash)"
 
-eval "$(ssh-agent -s)" >> /dev/null
+# Share one ssh-agent between shells. An agent outlives its shell, so one per shell piles up.
+if [ -z "${SSH_AUTH_SOCK-}" ]; then
+    export SSH_AUTH_SOCK="${HOME}/.ssh/agent.sock"
+    ssh-add -l > /dev/null 2>&1
+    if [ $? -eq 2 ]; then # 2 means no agent is listening
+        rm -f "${SSH_AUTH_SOCK}"
+        eval "$(ssh-agent -s -a "${SSH_AUTH_SOCK}")" > /dev/null
+    fi
+fi
 
 # Show shell command's first token as red if the command does not exist in PATH, while I type
 . "$HOME/.cargo/env"
