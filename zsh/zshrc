@@ -220,3 +220,18 @@ export PATH="/opt/homebrew/opt/ruby/bin:${PATH}"
 export PATH="/opt/homebrew/lib/ruby/gems/4.0.0/bin:${PATH}"
 export PATH="/opt/homebrew/bin:${PATH}"
 
+# Scope GitHub CLI account by directory: jamz-rws under ~/github.com/jamz-rws, jamesaorson everywhere else.
+autoload -U add-zsh-hook
+_set_gh_config_dir() {
+	case "${PWD%/}" in
+		"${HOME}/github.com/jamz-rws"|"${HOME}/github.com/jamz-rws"/*)
+			export GH_CONFIG_DIR="${HOME}/.config/gh-jamz-rws"
+			;;
+		*)
+			unset GH_CONFIG_DIR
+			;;
+	esac
+}
+add-zsh-hook chpwd _set_gh_config_dir
+_set_gh_config_dir
+
